@@ -287,7 +287,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
           <button class="btn-red" id="tgsend">Kirim ke Ghaaba di Telegram</button>
           <button class="btn-ghost" id="copy">Salin pesan</button>
         </div>
-        <p class="lead2">Pilih chat Ghaaba di Telegram, lalu kirim.</p>
+        <p class="lead2">Chat Ghaaba akan terbuka dengan pesan sudah terisi. Tinggal tekan kirim.</p>
       </div>
       <p class="src">Label ★ = masuk daftar resmi Disney+ "Countdown to Avengers: Doomsday". Pembagian inti cerita/kalau sempat/bonus adalah racikan kami dari daftar resmi itu plus panduan nonton dari media film. Durasi series dibulatkan, dan beberapa judul 2026 masih perkiraan. Judul "lupa-lupa" dihitung perlu ditonton ulang. Bonus X-Men lama (2000 & 2003) bukan MCU, tapi masuk daftar resmi karena para mutannya kembali.</p>
     </div>
@@ -563,7 +563,7 @@ $('slots').addEventListener('change',e=>{const t=e.target;
 $('dd-on').onchange=e=>{S.sched.dd.on=e.target.checked;renderResult()};
 $('dd-d').onchange=e=>{if(e.target.value&&e.target.value<todayStr()){e.target.value='';toast('Pilih tanggal yang belum lewat ya')}S.sched.dd.d=e.target.value;renderResult()};
 $('dd-t').onchange=e=>{S.sched.dd.t=e.target.value||'20:00';renderResult()};
-$('tgsend').onclick=()=>{window.open('https://t.me/share/url?url=&text='+encodeURIComponent($('tgpre').textContent),'_blank','noopener')};
+$('tgsend').onclick=()=>{window.open('https://t.me/ursecretadmireur?text='+encodeURIComponent($('tgpre').textContent),'_blank','noopener')};
 $('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText($('tgpre').textContent);toast('Pesan tersalin!')}catch(e){toast('Gagal menyalin, coba salin manual dari kotak pesan.')}
 };
