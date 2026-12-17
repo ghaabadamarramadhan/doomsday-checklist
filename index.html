@@ -40,7 +40,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .nav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 <header><div class="wrap">
-  <div class="logo">MENUJU <b>DOOMSDAY</b></div>
+  <button class="logo" id="home" type="button" aria-label="Kembali ke beranda" style="background:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer">MENUJU <b>DOOMSDAY</b></button>
   <nav class="nav" aria-label="Tampilan">
     <button id="nv-swipe" data-v="swipe">Swipe</button>
     <button id="nv-list" data-v="list">Edit timeline</button>
@@ -571,7 +571,7 @@ $('redo').onclick=()=>{S.a={};S.i=0;S.hist=[];show('swipe')};
 
 /* nav */
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
-$('go').onclick=()=>show('swipe');$('go-list').onclick=()=>show('list');
+$('go').onclick=()=>show('swipe');$('home').onclick=()=>show('intro');$('go-list').onclick=()=>show('list');
 addEventListener('claude:export',e=>e.detail.setRows('#rows',D.map(d=>({Judul:d.t,Tahun:d.y,Jenis:d.k==='F'?'Film':'Series',Fase:PH[d.p][0],Level:TN[d.tr],'Daftar resmi':d.off?'Ya':'',Status:{y:'Udah',f:'Lupa-lupa',n:'Belum'}[S.a[d.id]]||'Belum diisi'}))));
 
 const start=d=>{load(d);if(S.i>D.length)S.i=D.length;show(Object.keys(S.a).length?S.v||'intro':'intro')};
