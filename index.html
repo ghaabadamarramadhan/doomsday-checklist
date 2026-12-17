@@ -101,7 +101,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .card.back{transform:scale(.94) translateY(16px);opacity:.55;pointer-events:none}
 .card .top{position:relative;display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600}
 .pill{background:#000a;border-radius:99px;padding:4px 10px;white-space:nowrap}
-.pill.t1{background:var(--red)}.pill.t2{background:#e8c65a;color:#2a2205}.pill.t3{background:#000a}
+.pill.t1{background:var(--red)}.pill.t2{background:#000a}
 .card .mid{margin-top:auto;position:relative;background:#000a;border-radius:16px;padding:12px 14px;backdrop-filter:blur(6px)}
 .card h2{font-size:clamp(26px,6vw,34px);color:#fff}
 .pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none;-webkit-user-drag:none}
@@ -165,7 +165,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .seg button.on[data-a=f]{background:var(--f);color:#1c1503}
 .seg button.on[data-a=n]{background:var(--n);color:#fff}
 .tag{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
-.tag.t1{background:var(--red);color:#fff}.tag.t2{background:var(--gold);color:#2a2205}.tag.t3{border:1px solid var(--line);color:var(--mute)}
+.tag.t1{background:var(--red);color:#fff}.tag.t2{border:1px solid var(--line);color:var(--mute)}
 @media(max-width:520px){.row{grid-template-columns:1fr}.seg{justify-self:start}}
 </style>
 <section id="list" class="hidden"><div class="wrap">
@@ -192,7 +192,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .sbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .ctrl{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
 .ctrl h3{font-size:22px;margin-bottom:10px}
-.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .modes button{background:transparent;border:1px solid var(--line);padding:8px;min-height:64px;text-align:left;line-height:1.25}
 .modes button b{display:block}
 .modes button small{color:var(--mute);font-size:12px}
@@ -259,9 +259,9 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       <div class="ctrl">
         <h3>Mau nonton seberapa banyak?</h3>
         <div class="modes" id="modes">
-          <button data-m="1" aria-pressed="false"><b>Ringan</b><small>Inti ceritanya aja</small></button>
-          <button data-m="2" aria-pressed="false"><b>Sedang</b><small>Inti + kalau sempat</small></button>
-          <button data-m="3" aria-pressed="false"><b>Lengkap</b><small>Semuanya, kalau lagi semangat</small></button>
+          <button data-m="1" aria-pressed="false"><b>Yang perlu aja</b><small>Inti ceritanya aja</small></button>
+          <button data-m="2" aria-pressed="false"><b>Sekalian pemanisnya</b><small>Semua yang belum ditonton</small></button>
+          
         </div>
         <div class="big">
           <div><b id="n-todo">0</b><span>judul</span></div>
@@ -363,8 +363,8 @@ const D=[
 ['pun','The Punisher: One Last Kill',2026,'S',60,6,3,0,'Spesial Frank Castle.'],
 ['bnd','Spider-Man: Brand New Day',2026,'F',135,6,2,0,'Spider-Man paling baru sebelum Doomsday.'],
 ['vq','VisionQuest',2026,'S',300,6,2,1,'Vision putih kembali.']
-].map(r=>({id:r[0],t:r[1],y:r[2],k:r[3],m:r[4],p:r[5],tr:r[6],off:!!r[7],n:r[8]}));
-const TN={1:'Mulai dari sini',2:'Bagus ditonton',3:'Kalau sempat'};
+].map(r=>({id:r[0],t:r[1],y:r[2],k:r[3],m:r[4],p:r[5],tr:['x1','x2','loki1','sc','nwh','mom','tlt','wf','quan','loki2','dw','bnw','tb'].includes(r[0])?1:2,off:!!r[7],n:r[8]}));
+const TN={1:'Perlu ditonton',2:'Pemanis'};
 const GR={0:'linear-gradient(160deg,#6a58a6,#221a40)',1:'linear-gradient(160deg,#c4443a,#4a120d)',2:'linear-gradient(160deg,#3c86ad,#10283a)',3:'linear-gradient(160deg,#2f6b51,#0c1f17)',4:'linear-gradient(160deg,#a46d26,#3a230a)',5:'linear-gradient(160deg,#4a62a8,#161e3d)',6:'linear-gradient(160deg,#9a3666,#2d0c1d)'};
 
 const KEY='doomlist-v1';
@@ -388,7 +388,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const dur=m=>m>=60?Math.floor(m/60)+' j '+(m%60?m%60+' m':''):m+' m';
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function load(d){try{const x=d&&d.a?d:JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.a)S=Object.assign(S,x)}catch(e){}}
+function load(d){try{const x=d&&d.a?d:JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.a){S=Object.assign(S,x);if(S.mode!==2)S.mode=1}}catch(e){}}
 
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1600)}
 
@@ -500,13 +500,13 @@ function renderResult(){
   $('badge').textContent=bn;$('bline').textContent=bl;
   $('pct').innerHTML=r.pct+'<small>% MCU</small>';$('meter').style.width=r.pct+'%';
   $('c-y').textContent=r.c.y;$('c-f').textContent=r.c.f;$('c-n').textContent=r.c.n;
-  const mn={1:'Ringan',2:'Sedang',3:'Lengkap'}[S.mode];
+  const mn={1:'Yang perlu aja',2:'Sekalian pemanisnya'}[S.mode];
   $('todo').textContent=r.need.length?`Pilihan ${mn}: ${r.need.length} judul yang bisa kita tonton bareng.`:`Pilihan ${mn}: udah siap nonton Doomsday!`;
   const t=new Date();$('dt').textContent=t.getDate()+'/'+(t.getMonth()+1)+'/'+t.getFullYear();
   document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===S.mode));
   $('n-todo').textContent=r.need.length;$('d-todo').textContent=r.days;
   $('hpd').value=S.hpd;$('hpdv').textContent=S.hpd+' jam';
-  $('tiers').innerHTML=[1,2,3].filter(t=>t<=S.mode).map(t=>{
+  $('tiers').innerHTML=[1,2].filter(t=>t<=S.mode).map(t=>{
     const L=r.need.filter(d=>d.tr===t);const m=L.reduce((s,d)=>s+d.m,0);
     return `<div class="tier"><h4>${TN[t]} <span>${L.length} judul · ${dur(m)}</span></h4>`+
       (L.length?`<ol>${L.map(d=>`<li>${esc(d.t)}${d.off?' ★':''}${S.a[d.id]==='f'?'<span class="fl">REWATCH</span>':''}<br><small>${d.y} · ${d.k==='F'?'Film':'Series'} · ${d.k==='S'?'±':''}${dur(d.m)} — ${esc(d.n)}</small></li>`).join('')}</ol>`:'<div class="empty">Kosong. Semua di bagian ini udah kamu tonton.</div>')+'</div>';
