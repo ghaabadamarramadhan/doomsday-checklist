@@ -271,15 +271,9 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
       </div>
       <div id="tiers"></div>
       <div class="ctrl sched" id="sched">
-        <h3>Kapan kita mulai nonton?</h3>
-        <p class="lead2">Pilih tanggal dan jam yang enak buat kamu. Judulnya boleh dipindah ke malam lain.</p>
-        <div id="slots"></div>
-        <div class="slot dd">
-          <label class="chk"><input type="checkbox" id="dd-on"> Nonton Avengers: Doomsday di bioskop</label>
-          <div class="slotrow" id="dd-row"><label>Tanggal <input type="date" id="dd-d"></label><label>Jam <input type="time" id="dd-t" value="20:00"></label></div>
-        </div>
-        <h4 class="sumh">Ringkasan jadwal</h4>
-        <ul class="sum" id="sum"></ul>
+        <h3>Kapan kita nonton Avengers: Doomsday?</h3>
+        <p class="lead2">Pilih tanggal dan jam yang enak buat kamu.</p>
+        <div class="slotrow"><label>Tanggal <input type="date" id="dd-d"></label><label>Jam <input type="time" id="dd-t" value="19:30"></label></div>
       </div>
       <div class="ctrl sched" id="tg">
         <h3>Kirim ke Ghaaba</h3>
@@ -368,7 +362,7 @@ const TN={1:'Perlu ditonton',2:'Pemanis'};
 const GR={0:'linear-gradient(160deg,#6a58a6,#221a40)',1:'linear-gradient(160deg,#c4443a,#4a120d)',2:'linear-gradient(160deg,#3c86ad,#10283a)',3:'linear-gradient(160deg,#2f6b51,#0c1f17)',4:'linear-gradient(160deg,#a46d26,#3a230a)',5:'linear-gradient(160deg,#4a62a8,#161e3d)',6:'linear-gradient(160deg,#9a3666,#2d0c1d)'};
 
 const KEY='doomlist-v1';
-let S={v:'intro',i:0,a:{},mode:1,hpd:3,hist:[],sched:{dates:[],assign:{},dd:{d:'',t:'20:00',on:false}}};
+let S={v:'intro',i:0,a:{},mode:1,hpd:3,hist:[],sched:{dates:[],assign:{},dd:{d:'',t:'19:30'}}};
 /* simbol umum orisinal untuk poster tipografi */
 const SYM=[
 '<circle cx="50" cy="50" r="40"/><path d="M50 22v28l20 12"/>',
@@ -388,7 +382,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const dur=m=>m>=60?Math.floor(m/60)+' j '+(m%60?m%60+' m':''):m+' m';
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function load(d){try{const x=d&&d.a?d:JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.a){S=Object.assign(S,x);if(S.mode!==2)S.mode=1}}catch(e){}}
+function load(d){try{const x=d&&d.a?d:JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.a){S=Object.assign(S,x);if(S.mode!==2)S.mode=1;if(!S.sched.dd||!S.sched.dd.d)S.sched.dd={d:'',t:'19:30'}}}catch(e){}}
 
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1600)}
 
@@ -521,50 +515,17 @@ $('hpd').addEventListener('input',e=>{S.hpd=+e.target.value;renderResult()});
 const todayStr=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 const fmtDate=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short'})};
 const fmtTime=t=>t.replace(':','.');
-function plan(r){
-  const cap=S.hpd*60,ch=[];let cur=[],used=0;
-  const auto=r.need.filter(d=>S.sched.assign[d.id]===undefined);
-  auto.forEach(d=>{if(cur.length&&used+d.m>cap){ch.push(cur);cur=[];used=0}cur.push(d);used+=d.m});
-  if(cur.length)ch.push(cur);
-  const n=Math.min(10,Math.max(ch.length,1));
-  const slots=Array.from({length:n},(_,i)=>ch[i]||[]);
-  slots.rest=ch.slice(10).reduce((s,c)=>s+c.length,0);
-  r.need.forEach(d=>{const a=S.sched.assign[d.id];if(a!==undefined&&a<n)slots[a].push(d)});
-  r.need.forEach(d=>{const a=S.sched.assign[d.id];if(a!==undefined&&a>=n)slots[n-1].push(d)});
-  return r.need.length?slots:[];
-}
-function schedLines(slots){
-  const L=[];
-  slots.forEach((its,i)=>{if(!its.length)return;const sd=S.sched.dates[i]||{};
-    const when=sd.d?fmtDate(sd.d)+' · '+fmtTime(sd.t||'19:30'):'Malam '+(i+1)+' · tanggal belum dipilih';
-    L.push(when+' — '+its.map(d=>d.t).join(', '))});
-  return L.concat(slots.rest?['Sisanya ('+slots.rest+' judul) kita atur lagi nanti']:[]);
-}
-function ddLine(){const d=S.sched.dd;return d.on&&d.d?fmtDate(d.d)+' · '+fmtTime(d.t||'20:00'):''}
-function tgText(r,slots){
-  const[bn]=badgeFor(r.pct);const L=schedLines(slots);
-  return `Hasil checklist Rahma 💚\nBadge: ${bn} (${r.pct}% MCU)\nMasih ${r.need.length} judul, ${r.days} malam nonton bareng.\n\nJadwal:\n${L.length?L.join('\n'):'(belum dipilih)'}${ddLine()?'\nDoomsday di bioskop: '+ddLine():''}`;
+function ddLine(){const d=S.sched.dd;return d.d?fmtDate(d.d)+' · '+fmtTime(d.t||'19:30'):''}
+function tgText(r){
+  const[bn]=badgeFor(r.pct);
+  return `Hasil checklist Rahma 💚\nBadge: ${bn} (${r.pct}% MCU)\nMasih ${r.need.length} judul yang perlu ditonton.\n\nNonton Doomsday bareng: ${ddLine()||'kita atur nanti ya'}`;
 }
 function renderSched(r){
-  const slots=plan(r);const min=todayStr();
-  while(S.sched.dates.length<slots.length)S.sched.dates.push({d:'',t:'19:30'});
-  $('slots').innerHTML=slots.length?slots.map((its,i)=>{const sd=S.sched.dates[i];
-    return `<div class="slot"><h5>Malam ${i+1}</h5><div class="slotrow"><label>Tanggal <input type="date" min="${min}" value="${sd.d}" data-s="${i}" data-f="d"></label><label>Jam mulai <input type="time" value="${sd.t}" data-s="${i}" data-f="t"></label></div>
-    <ul>${its.map(d=>`<li><span>${esc(d.t)} <small>(${dur(d.m)})</small></span><select aria-label="Pindah ${esc(d.t)} ke malam" data-mv="${d.id}">${slots.map((_,j)=>`<option value="${j}"${j===i?' selected':''}>Malam ${j+1}</option>`).join('')}</select></li>`).join('')||'<li><small>Kosong, bebas dipakai buat istirahat.</small></li>'}</ul></div>`}).join('')
-    :'<p class="lead2">Semua sudah ditonton, nggak perlu jadwal. Tinggal bioskop!</p>';
-  if(slots.rest)$('slots').insertAdjacentHTML('beforeend',`<p class="lead2">Baru 10 malam pertama yang dijadwalkan. Sisanya ${slots.rest} judul kita atur lagi nanti.</p>`);
-  const dd=S.sched.dd;$('dd-on').checked=dd.on;$('dd-d').min=min;$('dd-d').value=dd.d;$('dd-t').value=dd.t;$('dd-row').classList.toggle('hidden',!dd.on);
-  const L=schedLines(slots);if(ddLine())L.push('Nonton Doomsday di bioskop: '+ddLine());
-  $('sum').innerHTML=L.length?L.map(x=>`<li>${esc(x)}</li>`).join(''):'<li>Belum ada tanggal yang dipilih.</li>';
-  $('tgpre').textContent=tgText(r,slots);
+  const dd=S.sched.dd;$('dd-d').min=todayStr();$('dd-d').value=dd.d;$('dd-t').value=dd.t;
+  $('tgpre').textContent=tgText(r);
 }
-$('slots').addEventListener('change',e=>{const t=e.target;
-  if(t.dataset.f){const i=+t.dataset.s;if(t.dataset.f==='d'&&t.value&&t.value<todayStr()){t.value='';toast('Pilih tanggal yang belum lewat ya')}S.sched.dates[i][t.dataset.f]=t.value||(t.dataset.f==='t'?'19:30':'')}
-  else if(t.dataset.mv)S.sched.assign[t.dataset.mv]=+t.value;
-  renderResult()});
-$('dd-on').onchange=e=>{S.sched.dd.on=e.target.checked;renderResult()};
 $('dd-d').onchange=e=>{if(e.target.value&&e.target.value<todayStr()){e.target.value='';toast('Pilih tanggal yang belum lewat ya')}S.sched.dd.d=e.target.value;renderResult()};
-$('dd-t').onchange=e=>{S.sched.dd.t=e.target.value||'20:00';renderResult()};
+$('dd-t').onchange=e=>{S.sched.dd.t=e.target.value||'19:30';renderResult()};
 $('tgsend').onclick=()=>{window.open('https://t.me/ursecretadmireur?text='+encodeURIComponent($('tgpre').textContent),'_blank','noopener')};
 $('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText($('tgpre').textContent);toast('Pesan tersalin!')}catch(e){toast('Gagal menyalin, coba salin manual dari kotak pesan.')}
