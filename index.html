@@ -46,6 +46,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 #intro .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center}
 #intro h1{font-size:clamp(40px,7vw,72px)}
 #intro h1 span{color:var(--red)}
+.hello{font-size:22px;font-weight:800;color:var(--gold,#e8c65a);margin-bottom:8px}
 #intro p{color:var(--mute);max-width:46ch;font-size:17px}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .btn-red{background:var(--red);color:#fff;font-weight:800}
@@ -61,8 +62,9 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 </style>
 <section id="intro"><div class="wrap">
   <div>
-    <h1>Kamu udah nonton apa aja sebelum <span>Doomsday</span>?</h1>
-    <p>Geser kartu satu per satu: kanan kalau udah, kiri kalau belum, atas kalau lupa-lupa ingat. Di akhir kamu dapat daftar tontonan versi kamu sendiri, lengkap dengan total jam dan rencana maraton.</p>
+    <div class="hello">Hallo Rahma 💚</div>
+    <h1>Ini dibuat khusus untuk kamu</h1>
+    <p>Yuk lihat bareng, mana aja yang udah kamu tonton sebelum <b>Doomsday</b>. Nggak ada jawaban salah, dan belum nonton itu santai banget. Justru seru, soalnya bisa kita tonton bareng. Geser kartunya: kanan kalau udah, kiri kalau belum, atas kalau lupa-lupa ingat.</p>
     <div class="cta">
       <button class="btn-red" id="go">Mulai swipe</button>
       <button class="btn-ghost" id="go-list">Centang manual aja</button>
@@ -87,12 +89,12 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .card.drag{transition:none;cursor:grabbing}
 .card.back{transform:scale(.94) translateY(16px);opacity:.55;pointer-events:none}
 .card .top{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600}
-.pill{background:#0005;border-radius:99px;padding:4px 10px;white-space:nowrap}
-.pill.t1{background:var(--red)}.pill.t2{background:#e8c65a;color:#2a2205}.pill.t3{background:#ffffff2b}
-.card .mid{margin-top:auto}
-.card h2{font-size:clamp(34px,8vw,46px);color:#fff}
+.pill{background:#000a;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.pill.t1{background:var(--red)}.pill.t2{background:#e8c65a;color:#2a2205}.pill.t3{background:#000a}
+.card .mid{margin-top:auto;background:#000a;border-radius:16px;padding:12px 14px;backdrop-filter:blur(6px)}
+.card h2{font-size:clamp(26px,6vw,34px);color:#fff}
 .card .meta{margin-top:8px;color:#ffffffd0;font-size:14px}
-.card .note{margin-top:14px;font-size:15px;line-height:1.45;color:#fff;background:#0004;border-radius:12px;padding:10px 12px}
+.card .note{margin-top:10px;font-size:14px;line-height:1.4;color:#fff}
 .card .off{margin-top:8px;font-size:12px;color:#ffffffb0}
 .stamp{position:absolute;top:26px;padding:6px 14px;border:4px solid;border-radius:10px;font-family:Anton,Impact,sans-serif;font-size:30px;opacity:0;transform:rotate(-12deg)}
 .stamp.sy{left:22px;color:#6ff0a6;border-color:#6ff0a6}
@@ -222,21 +224,21 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
     </div>
     <div>
       <div class="ctrl">
-        <h3>Mau seberapa siap?</h3>
+        <h3>Mau nonton seberapa banyak?</h3>
         <div class="modes" id="modes">
-          <button data-m="1" aria-pressed="false"><b>Kilat</b><small>Wajib aja</small></button>
-          <button data-m="2" aria-pressed="false"><b>Aman</b><small>Wajib + disarankan</small></button>
-          <button data-m="3" aria-pressed="false"><b>Garis keras</b><small>Semuanya</small></button>
+          <button data-m="1" aria-pressed="false"><b>Ringan</b><small>Inti ceritanya aja</small></button>
+          <button data-m="2" aria-pressed="false"><b>Sedang</b><small>Inti + kalau sempat</small></button>
+          <button data-m="3" aria-pressed="false"><b>Lengkap</b><small>Semuanya, kalau lagi semangat</small></button>
         </div>
         <div class="big">
-          <div><b id="n-todo">0</b><span>judul lagi</span></div>
-          <div><b id="h-todo">0</b><span>jam total</span></div>
-          <div><b id="d-todo">0</b><span>hari maraton</span></div>
+          <div><b id="n-todo">0</b><span>judul</span></div>
+          <div><b id="h-todo">0</b><span>jam</span></div>
+          <div><b id="d-todo">0</b><span>hari kalau dicicil</span></div>
         </div>
-        <label class="hpd" for="hpd">Nonton per hari <input type="range" id="hpd" min="1" max="12" step="1" value="3"><b id="hpdv">3 jam</b></label>
+        <label class="hpd" for="hpd">Nonton bareng per hari <input type="range" id="hpd" min="1" max="12" step="1" value="3"><b id="hpdv">3 jam</b></label>
       </div>
       <div id="tiers"></div>
-      <p class="src">Label ★ = masuk daftar resmi Disney+ "Countdown to Avengers: Doomsday". Pembagian wajib/disarankan/opsional adalah racikan kami dari daftar resmi itu plus panduan nonton dari media film. Durasi series dibulatkan, dan beberapa judul 2026 masih perkiraan. Judul "lupa-lupa" dihitung perlu ditonton ulang. Bonus X-Men lama (2000 & 2003) bukan MCU, tapi masuk daftar resmi karena para mutannya kembali.</p>
+      <p class="src">Label ★ = masuk daftar resmi Disney+ "Countdown to Avengers: Doomsday". Pembagian inti cerita/kalau sempat/bonus adalah racikan kami dari daftar resmi itu plus panduan nonton dari media film. Durasi series dibulatkan, dan beberapa judul 2026 masih perkiraan. Judul "lupa-lupa" dihitung perlu ditonton ulang. Bonus X-Men lama (2000 & 2003) bukan MCU, tapi masuk daftar resmi karena para mutannya kembali.</p>
     </div>
   </div>
 </div></section>
@@ -268,7 +270,7 @@ const D=[
 ['sp1','Spider-Man: Homecoming',2017,'F',133,3,3,0,'Peter Parker versi MCU.'],
 ['rag','Thor: Ragnarok',2017,'F',130,3,3,0,'Asgard hancur, Thor berubah total.'],
 ['bp','Black Panther',2018,'F',134,3,3,0,'Wakanda, T\'Challa, dan Shuri.'],
-['iw','Avengers: Infinity War',2018,'F',149,3,1,1,'Thanos dan jentikan jari. Wajib banget.'],
+['iw','Avengers: Infinity War',2018,'F',149,3,1,1,'Thanos dan jentikan jari. Seru banget.'],
 ['aw','Ant-Man and the Wasp',2018,'F',118,3,3,0,'Dunia kuantum mulai penting.'],
 ['cm','Captain Marvel',2019,'F',123,3,3,0,'Carol Danvers dan asal-usulnya.'],
 ['eg','Avengers: Endgame',2019,'F',181,3,1,1,'Akhir era lama. Banyak cerita Doomsday berangkat dari sini.'],
@@ -309,7 +311,7 @@ const D=[
 ['bnd','Spider-Man: Brand New Day',2026,'F',135,6,2,0,'Spider-Man paling baru sebelum Doomsday.'],
 ['vq','VisionQuest',2026,'S',300,6,2,1,'Vision putih kembali.']
 ].map(r=>({id:r[0],t:r[1],y:r[2],k:r[3],m:r[4],p:r[5],tr:r[6],off:!!r[7],n:r[8]}));
-const TN={1:'Wajib',2:'Disarankan',3:'Opsional'};
+const TN={1:'Inti cerita',2:'Kalau sempat',3:'Bonus'};
 const GR={0:'linear-gradient(160deg,#6a58a6,#221a40)',1:'linear-gradient(160deg,#c4443a,#4a120d)',2:'linear-gradient(160deg,#3c86ad,#10283a)',3:'linear-gradient(160deg,#2f6b51,#0c1f17)',4:'linear-gradient(160deg,#a46d26,#3a230a)',5:'linear-gradient(160deg,#4a62a8,#161e3d)',6:'linear-gradient(160deg,#9a3666,#2d0c1d)'};
 
 const KEY='doomlist-v1';
@@ -342,7 +344,7 @@ function show(v){
 
 /* swipe */
 function cardHTML(d,cls){
-  return `<div class="card ${cls}" style="background:linear-gradient(180deg,#0003 0%,#000a 62%,#000e 100%),url(poster/${d.id}.jpg) center/cover,${GR[d.p]}">
+  return `<div class="card ${cls}" style="background:url(poster/${d.id}.jpg) center/cover,${GR[d.p]}">
    <div class="top"><span class="pill">${esc(PH[d.p][0])} · ${d.y}</span><span class="pill t${d.tr}">${TN[d.tr]}</span></div>
    <div class="mid"><h2>${esc(d.t)}</h2>
    <div class="meta">${d.k==='F'?'Film':'Series'} · ${d.k==='S'?'±':''}${dur(d.m)}</div>
@@ -365,15 +367,14 @@ function renderCard(){
   ar.innerHTML=(D[i+1]?cardHTML(D[i+1],'back'):'')+cardHTML(D[i],'front');
   bindDrag(ar.querySelector('.front'));
 }
-const MSG={y:['Mantap!','Aman.','Gas terus!','Penonton sejati.'],n:['Masuk daftar.','Dicatat!','Nanti nonton ya.'],f:['Perlu nonton ulang dikit.','Dicatat buat rewatch.']};
+const MSG={y:['Mantap!','Keren!','Seru kan?'],n:['Santai aja.','Nggak apa-apa!','Bisa nonton bareng nanti.'],f:['Boleh nonton ulang bareng.','Dicatat, santai aja.']};
 function answer(a){
   if(S.i>=D.length)return;
   const d=D[S.i];const c=$('arena').querySelector('.front');
   const dx=a==='y'?600:a==='n'?-600:0,dy=a==='f'?-700:0,rot=a==='y'?20:a==='n'?-20:0;
   if(c){c.classList.remove('drag');c.style.transform=`translate(${dx}px,${dy}px) rotate(${rot}deg)`;c.style.opacity=0}
   S.a[d.id]=a;S.hist.push(S.i);S.i++;
-  if(d.tr===1&&a!=='y')toast(d.t+' itu wajib, masuk daftar!');
-  else if(Math.random()<.35){const m=MSG[a];toast(m[Math.floor(Math.random()*m.length)])}
+  if(Math.random()<.35){const m=MSG[a];toast(m[Math.floor(Math.random()*m.length)])}
   save();setTimeout(renderCard,c?220:0);
 }
 function undo(){if(!S.hist.length)return;const i=S.hist.pop();delete S.a[D[i].id];S.i=i;save();renderCard()}
@@ -415,11 +416,11 @@ $('rows').addEventListener('click',e=>{const b=e.target.closest('button[data-id]
 /* result */
 function badgeFor(p){
   if(p>=100)return['Penonton Abadi','Semua judul sudah kamu lahap. Tinggal duduk manis di bioskop.'];
-  if(p>=75)return['Fans Garis Keras','Kamu siap tempur, tinggal tambal sedikit.'];
+  if(p>=75)return['Fans Setia','Hampir semuanya udah kamu tonton. Keren!'];
   if(p>=50)return['Penjaga Timeline','Setengah jalan lebih. Fondasi kamu kuat.'];
-  if(p>=25)return['Penonton Musiman','Kenal tokoh-tokohnya, tapi banyak bolong di tengah.'];
-  if(p>0)return['Turis Multiverse','Baru mampir sebentar. Mode Kilat cocok buat kamu.'];
-  return['Penonton Nol Kilometer','Mulai dari yang wajib dulu, aman kok.'];
+  if(p>=25)return['Penjelajah Multiverse','Udah kenal banyak tokohnya, sisanya bisa kita nikmati pelan-pelan.'];
+  if(p>0)return['Penjelajah Baru','Awal yang bagus. Sisanya bisa kita nonton bareng, santai aja.'];
+  return['Penonton Baru','Masih bersih dari spoiler, enak banget. Nontonnya bareng aku ya.'];
 }
 function calc(){
   const c={y:0,f:0,n:0};D.forEach(d=>c[S.a[d.id]||'n']++);
@@ -433,8 +434,8 @@ function renderResult(){
   $('badge').textContent=bn;$('bline').textContent=bl;
   $('pct').innerHTML=r.pct+'<small>% MCU</small>';$('meter').style.width=r.pct+'%';
   $('c-y').textContent=r.c.y;$('c-f').textContent=r.c.f;$('c-n').textContent=r.c.n;
-  const mn={1:'Kilat',2:'Aman',3:'Garis keras'}[S.mode];
-  $('todo').textContent=r.need.length?`Mode ${mn}: ${r.need.length} judul lagi, ±${Math.round(r.mins/60)} jam.`:`Mode ${mn}: udah siap nonton Doomsday!`;
+  const mn={1:'Ringan',2:'Sedang',3:'Lengkap'}[S.mode];
+  $('todo').textContent=r.need.length?`Pilihan ${mn}: ${r.need.length} judul yang bisa kita tonton bareng.`:`Pilihan ${mn}: udah siap nonton Doomsday!`;
   const t=new Date();$('dt').textContent=t.getDate()+'/'+(t.getMonth()+1)+'/'+t.getFullYear();
   document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===S.mode));
   $('n-todo').textContent=r.need.length;$('h-todo').textContent=Math.round(r.mins/60);$('d-todo').textContent=r.days;
@@ -442,7 +443,7 @@ function renderResult(){
   $('tiers').innerHTML=[1,2,3].filter(t=>t<=S.mode).map(t=>{
     const L=r.need.filter(d=>d.tr===t);const m=L.reduce((s,d)=>s+d.m,0);
     return `<div class="tier"><h4>${TN[t]} <span>${L.length} judul · ${dur(m)}</span></h4>`+
-      (L.length?`<ol>${L.map(d=>`<li>${esc(d.t)}${d.off?' ★':''}${S.a[d.id]==='f'?'<span class="fl">REWATCH</span>':''}<br><small>${d.y} · ${d.k==='F'?'Film':'Series'} · ${d.k==='S'?'±':''}${dur(d.m)} — ${esc(d.n)}</small></li>`).join('')}</ol>`:'<div class="empty">Kosong. Semua di level ini udah kamu tonton.</div>')+'</div>';
+      (L.length?`<ol>${L.map(d=>`<li>${esc(d.t)}${d.off?' ★':''}${S.a[d.id]==='f'?'<span class="fl">REWATCH</span>':''}<br><small>${d.y} · ${d.k==='F'?'Film':'Series'} · ${d.k==='S'?'±':''}${dur(d.m)} — ${esc(d.n)}</small></li>`).join('')}</ol>`:'<div class="empty">Kosong. Semua di bagian ini udah kamu tonton.</div>')+'</div>';
   }).join('');
   save();
 }
@@ -451,7 +452,7 @@ $('hpd').addEventListener('input',e=>{S.hpd=+e.target.value;renderResult()});
 $('copy').onclick=async()=>{
   const r=calc();const[bn]=badgeFor(r.pct);
   const lines=r.need.map((d,i)=>`${i+1}. ${d.t}${S.a[d.id]==='f'?' (rewatch)':''}`).join('\n');
-  const txt=`Aku "${bn}": udah nonton ${r.pct}% MCU sebelum Avengers: Doomsday.\nMasih ${r.need.length} judul lagi (±${Math.round(r.mins/60)} jam, ${r.days} hari kalau ${S.hpd} jam/hari):\n${lines}`;
+  const txt=`Aku "${bn}": udah nonton ${r.pct}% MCU sebelum Avengers: Doomsday.\nYuk nonton bareng ${r.need.length} judul ini (±${Math.round(r.mins/60)} jam, ${r.days} hari kalau ${S.hpd} jam/hari):\n${lines}`;
   try{await navigator.clipboard.writeText(txt);toast('Tersalin! Tinggal tempel.')}catch(e){toast('Gagal menyalin, coba screenshot aja.')}
 };
 $('redo').onclick=()=>{S.a={};S.i=0;S.hist=[];show('swipe')};
