@@ -580,5 +580,24 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 }
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script>
+<style>
+#mus{position:fixed;right:14px;bottom:14px;z-index:60;width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 20px #0006;display:grid;place-items:center}
+#mus svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#mus .off{display:none}#mus[aria-pressed=false] .on{display:none}#mus[aria-pressed=false] .off{display:block}
+</style>
+<button id="mus" type="button" class="hidden" aria-pressed="false" aria-label="Putar atau matikan musik"><svg class="on" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><svg class="off" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M3 3l18 18"/></svg></button>
+<script>
+{
+const a=new Audio('music/musik.mp3');a.loop=true;a.volume=.4;a.preload='auto';
+const b=document.getElementById('mus');let want=localStorage.getItem('doommusic')!=='off';
+const ui=()=>b.setAttribute('aria-pressed',!a.paused);
+const go=()=>{if(want)a.play().then(ui).catch(()=>{})};
+a.addEventListener('canplay',()=>b.classList.remove('hidden'),{once:true});
+a.addEventListener('play',ui);a.addEventListener('pause',ui);
+const first=e=>{if(e.target.closest&&e.target.closest('#mus'))return;removeEventListener('pointerdown',first);removeEventListener('keydown',first);go()};
+addEventListener('pointerdown',first);addEventListener('keydown',first);go();
+b.onclick=e=>{e.stopPropagation();if(a.paused){want=true;a.play()}else{want=false;a.pause()}localStorage.setItem('doommusic',want?'on':'off')};
+}
+</script>
 </body>
 </html>
