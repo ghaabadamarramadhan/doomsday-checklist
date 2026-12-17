@@ -1,0 +1,13 @@
+{
+  "name": "Checklist Marvel sebelum Doomsday",
+  "short_name": "Doomsday",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c1f17",
+  "theme_color": "#0c1f17",
+  "lang": "id",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

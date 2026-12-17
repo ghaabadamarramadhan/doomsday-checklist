@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1f17"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Checklist Marvel sebelum Doomsday</title>
+<meta name="claude:search" content="Checklist interaktif timeline film dan series Marvel menjelang Avengers: Doomsday. Pengguna menggeser kartu judul satu per satu (udah nonton, lupa-lupa ingat, belum), lalu mendapat daftar tontonan pribadi yang dibagi wajib, disarankan, dan opsional, lengkap dengan total jam, estimasi maraton, dan badge. Tampilan gelap hijau-baja dengan aksen merah, mirip aplikasi swipe kartu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1f17;--bg2:#12291f;--panel:#173326;--ink:#eef2ee;--mute:#a7b8ae;--steel:#c9d3cc;--red:#ff4a3d;--gold:#e8c65a;--line:#2a4a3b;--y:#3ddc84;--f:#e8c65a;--n:#ff6b5e}
+:root[data-theme=light]{color-scheme:light;--bg:#eef3ef;--bg2:#e2ebe5;--panel:#ffffff;--ink:#0d1d15;--mute:#4f6458;--steel:#30443a;--line:#c6d4cb;--y:#13894b;--f:#9a7a10;--n:#c8281c;--red:#d72d20}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;color:inherit}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line);background:var(--bg2)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
+.logo{font-family:Anton,Impact,sans-serif;font-size:20px;letter-spacing:.02em}
+.logo b{color:var(--red);font-weight:400}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav button{background:transparent;border:1px solid var(--line);font-size:14px;min-height:38px;padding:0 12px}
+.nav button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<header><div class="wrap">
+  <div class="logo">MENUJU <b>DOOMSDAY</b></div>
+  <nav class="nav" aria-label="Tampilan">
+    <button id="nv-swipe" data-v="swipe">Swipe</button>
+    <button id="nv-list" data-v="list">Edit timeline</button>
+    <button id="nv-result" data-v="result">Hasil</button>
+  </nav>
+</div></header>
+
+<style>
+#intro{padding:40px 0 48px}
+#intro .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center}
+#intro h1{font-size:clamp(40px,7vw,72px)}
+#intro h1 span{color:var(--red)}
+#intro p{color:var(--mute);max-width:46ch;font-size:17px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn-red{background:var(--red);color:#fff;font-weight:800}
+.btn-ghost{background:transparent;border:1px solid var(--line)}
+.stack-demo{position:relative;height:380px}
+.stack-demo div{position:absolute;inset:0 12%;border-radius:22px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 20px 40px #0006}
+.stack-demo div h3{font-size:34px;color:#fff}
+.stack-demo div small{color:#ffffffcc}
+.phasebar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin-top:26px;gap:2px}
+.phasebar i{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:8px}
+@media(max-width:760px){#intro .wrap{grid-template-columns:1fr}.stack-demo{height:300px}}
+</style>
+<section id="intro"><div class="wrap">
+  <div>
+    <h1>Kamu udah nonton apa aja sebelum <span>Doomsday</span>?</h1>
+    <p>Geser kartu satu per satu: kanan kalau udah, kiri kalau belum, atas kalau lupa-lupa ingat. Di akhir kamu dapat daftar tontonan versi kamu sendiri, lengkap dengan total jam dan rencana maraton.</p>
+    <div class="cta">
+      <button class="btn-red" id="go">Mulai swipe</button>
+      <button class="btn-ghost" id="go-list">Centang manual aja</button>
+    </div>
+    <div class="phasebar" id="pbar"></div>
+    <div class="legend" id="pleg"></div>
+  </div>
+  <div class="stack-demo" aria-hidden="true">
+    <div style="background:linear-gradient(160deg,#2b5c46,#0f2a1f);transform:rotate(-7deg) translateX(-16px)"><small>FASE 3 · 2019</small><h3>Avengers: Endgame</h3></div>
+    <div style="background:linear-gradient(160deg,#3a4f8a,#1a2347);transform:rotate(5deg) translateX(14px)"><small>FASE 5 · 2023</small><h3>Loki S2</h3></div>
+    <div style="background:linear-gradient(160deg,#b8392d,#4a120d)"><small>FASE 6 · 2025</small><h3>The Fantastic Four: First Steps</h3></div>
+  </div>
+</div></section>
+
+<style>
+#swipe{padding:28px 0 56px}
+.prog{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+.prog .bar{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.arena{position:relative;height:min(480px,62vh);max-width:420px;margin:22px auto 18px;touch-action:none}
+.card{position:absolute;inset:0;border-radius:24px;padding:24px;display:flex;flex-direction:column;color:#fff;box-shadow:0 24px 50px #0007;user-select:none;cursor:grab;transition:transform .32s ease,opacity .32s}
+.card.drag{transition:none;cursor:grabbing}
+.card.back{transform:scale(.94) translateY(16px);opacity:.55;pointer-events:none}
+.card .top{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600}
+.pill{background:#0005;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.pill.t1{background:var(--red)}.pill.t2{background:#e8c65a;color:#2a2205}.pill.t3{background:#ffffff2b}
+.card .mid{margin-top:auto}
+.card h2{font-size:clamp(34px,8vw,46px);color:#fff}
+.card .meta{margin-top:8px;color:#ffffffd0;font-size:14px}
+.card .note{margin-top:14px;font-size:15px;line-height:1.45;color:#fff;background:#0004;border-radius:12px;padding:10px 12px}
+.card .off{margin-top:8px;font-size:12px;color:#ffffffb0}
+.stamp{position:absolute;top:26px;padding:6px 14px;border:4px solid;border-radius:10px;font-family:Anton,Impact,sans-serif;font-size:30px;opacity:0;transform:rotate(-12deg)}
+.stamp.sy{left:22px;color:#6ff0a6;border-color:#6ff0a6}
+.stamp.sn{right:22px;color:#ff8b80;border-color:#ff8b80;transform:rotate(12deg)}
+.stamp.sf{left:50%;top:auto;bottom:40%;translate:-50% 0;color:#ffe08a;border-color:#ffe08a;transform:none}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:420px;margin:0 auto}
+.acts button{font-weight:800;min-height:54px;border:2px solid}
+#bn{border-color:var(--n);color:var(--n);background:transparent}
+#bf{border-color:var(--f);color:var(--f);background:transparent}
+#by{border-color:var(--y);color:var(--y);background:transparent}
+.acts button:hover{filter:brightness(1.2)}
+.sub{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.sub button{background:transparent;border:1px solid var(--line);font-size:14px;min-height:40px}
+.keys{text-align:center;font-size:13px;color:var(--mute);margin-top:12px}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9;max-width:92vw;text-align:center}
+.toast.on{opacity:1}
+.done{text-align:center;padding:50px 10px}
+.done h2{font-size:44px}
+</style>
+<section id="swipe" class="hidden"><div class="wrap">
+  <div class="prog"><span id="pc">0 / 0</span><div class="bar"><i id="pfill" style="width:0"></i></div><span id="pph"></span></div>
+  <div class="arena" id="arena"></div>
+  <div class="acts" id="acts">
+    <button id="bn" aria-label="Belum nonton">Belum</button>
+    <button id="bf" aria-label="Udah tapi lupa">Lupa-lupa</button>
+    <button id="by" aria-label="Udah nonton">Udah</button>
+  </div>
+  <div class="sub" id="subacts">
+    <button id="undo">Batalkan</button>
+    <button id="skipph">Sisa fase ini: udah semua</button>
+    <button id="skipphn">Sisa fase ini: belum semua</button>
+  </div>
+  <div class="keys">Keyboard: ← belum · ↑ lupa-lupa · → udah · Backspace batalkan</div>
+</div></section>
+
+<style>
+#list{padding:28px 0 56px}
+#list h2{font-size:clamp(30px,5vw,42px)}
+#list p.lead{color:var(--mute);margin:6px 0 18px}
+.ph{margin-top:26px}
+.ph h3{font-size:24px;display:flex;align-items:center;gap:10px}
+.ph h3 i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .t{font-weight:600}
+.row .m{font-size:13px;color:var(--mute)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border-radius:0;min-height:40px;padding:0 12px;font-size:13px;background:transparent;font-weight:600}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on[data-a=y]{background:var(--y);color:#06140c}
+.seg button.on[data-a=f]{background:var(--f);color:#1c1503}
+.seg button.on[data-a=n]{background:var(--n);color:#fff}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.tag.t1{background:var(--red);color:#fff}.tag.t2{background:var(--gold);color:#2a2205}.tag.t3{border:1px solid var(--line);color:var(--mute)}
+@media(max-width:520px){.row{grid-template-columns:1fr}.seg{justify-self:start}}
+</style>
+<section id="list" class="hidden"><div class="wrap">
+  <h2>Timeline lengkap</h2>
+  <p class="lead">Ubah jawabanmu kapan saja. Hasil langsung ikut berubah. Urutan sesuai tanggal rilis.</p>
+  <div id="rows"></div>
+</div></section>
+
+<style>
+#result{padding:28px 0 64px}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:start}
+.share{border-radius:24px;padding:26px;background:linear-gradient(155deg,#1e4b37 0%,#0c1f17 55%,#3b0f0b 100%);color:#fff;box-shadow:0 24px 50px #0006;position:sticky;top:16px}
+.share .k{font-size:13px;color:#ffffffb8}
+.share .badge{font-size:clamp(34px,5vw,46px);margin-top:4px}
+.share .pct{font-family:Anton,Impact,sans-serif;font-size:88px;line-height:1;color:var(--red);margin-top:14px}
+.share .pct small{font-size:28px;color:#fff}
+.share .meter{height:10px;border-radius:5px;background:#ffffff22;overflow:hidden;margin:10px 0 18px}
+.share .meter i{display:block;height:100%;background:linear-gradient(90deg,#3ddc84,#e8c65a,#ff4a3d)}
+.share .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.share .three b{display:block;font-family:Anton,Impact,sans-serif;font-size:30px;font-weight:400}
+.share .three span{font-size:12px;color:#ffffffc0}
+.share .foot{margin-top:18px;font-size:12px;color:#ffffff99;display:flex;justify-content:space-between}
+.share .line{margin-top:14px;font-size:15px;color:#fff}
+.sbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.ctrl h3{font-size:22px;margin-bottom:10px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.modes button{background:transparent;border:1px solid var(--line);padding:8px;min-height:64px;text-align:left;line-height:1.25}
+.modes button b{display:block}
+.modes button small{color:var(--mute);font-size:12px}
+.modes button[aria-pressed=true]{border-color:var(--red);background:color-mix(in srgb,var(--red) 16%,transparent)}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.big div{background:var(--bg2);border-radius:14px;padding:12px}
+.big b{display:block;font-family:Anton,Impact,sans-serif;font-size:34px;font-weight:400;line-height:1.1}
+.big span{font-size:13px;color:var(--mute)}
+.hpd{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px}
+.hpd input{flex:1;accent-color:var(--red)}
+.tier{margin-top:22px}
+.tier h4{margin:0 0 4px;font-size:17px;display:flex;justify-content:space-between;gap:8px}
+.tier h4 span{color:var(--mute);font-weight:400;font-size:14px}
+.tier ol{margin:6px 0 0;padding-left:22px}
+.tier li{padding:6px 0;border-bottom:1px solid var(--line)}
+.tier li small{color:var(--mute)}
+.tier li .fl{font-size:11px;color:var(--f);font-weight:700;margin-left:6px}
+.empty{color:var(--mute);font-size:14px;padding:6px 0}
+.src{font-size:13px;color:var(--mute);margin-top:26px;max-width:70ch}
+.src a{color:inherit}
+@media(max-width:820px){.rgrid{grid-template-columns:1fr}.share{position:static}}
+</style>
+<section id="result" class="hidden"><div class="wrap">
+  <div class="rgrid">
+    <div>
+      <div class="share" id="card">
+        <div class="k">Kesiapan menuju Avengers: Doomsday</div>
+        <div class="badge disp" id="badge"></div>
+        <div class="line" id="bline"></div>
+        <div class="pct" id="pct"></div>
+        <div class="meter"><i id="meter"></i></div>
+        <div class="three">
+          <div><b id="c-y">0</b><span>udah nonton</span></div>
+          <div><b id="c-f">0</b><span>lupa-lupa</span></div>
+          <div><b id="c-n">0</b><span>belum</span></div>
+        </div>
+        <div class="line" id="todo"></div>
+        <div class="foot"><span>checklist menuju doomsday</span><span id="dt"></span></div>
+      </div>
+      <div class="sbtn">
+        <button class="btn-red" id="copy">Salin hasil buat dibagikan</button>
+        <button class="btn-ghost" id="redo">Ulang dari awal</button>
+      </div>
+      <p class="keys" style="text-align:left">Tip: screenshot kartu di atas buat Story.</p>
+    </div>
+    <div>
+      <div class="ctrl">
+        <h3>Mau seberapa siap?</h3>
+        <div class="modes" id="modes">
+          <button data-m="1" aria-pressed="false"><b>Kilat</b><small>Wajib aja</small></button>
+          <button data-m="2" aria-pressed="false"><b>Aman</b><small>Wajib + disarankan</small></button>
+          <button data-m="3" aria-pressed="false"><b>Garis keras</b><small>Semuanya</small></button>
+        </div>
+        <div class="big">
+          <div><b id="n-todo">0</b><span>judul lagi</span></div>
+          <div><b id="h-todo">0</b><span>jam total</span></div>
+          <div><b id="d-todo">0</b><span>hari maraton</span></div>
+        </div>
+        <label class="hpd" for="hpd">Nonton per hari <input type="range" id="hpd" min="1" max="12" step="1" value="3"><b id="hpdv">3 jam</b></label>
+      </div>
+      <div id="tiers"></div>
+      <p class="src">Label ★ = masuk daftar resmi Disney+ "Countdown to Avengers: Doomsday". Pembagian wajib/disarankan/opsional adalah racikan kami dari daftar resmi itu plus panduan nonton dari media film. Durasi series dibulatkan, dan beberapa judul 2026 masih perkiraan. Judul "lupa-lupa" dihitung perlu ditonton ulang. Bonus X-Men lama (2000 & 2003) bukan MCU, tapi masuk daftar resmi karena para mutannya kembali.</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const PH={0:['Bonus X-Men','#5b4a8f'],1:['Fase 1','#b8392d'],2:['Fase 2','#2f6d8f'],3:['Fase 3','#2b5c46'],4:['Fase 4','#8a5a1f'],5:['Fase 5','#3a4f8a'],6:['Fase 6','#7d2a52']};
+// id, judul, tahun, F/S, menit, fase, tier, resmi, catatan
+const D=[
+['x1','X-Men',2000,'F',104,0,2,1,'Profesor X, Magneto, dan Cyclops versi lama yang kembali di Doomsday.'],
+['x2','X2: X-Men United',2003,'F',134,0,3,1,'Lanjutan X-Men, debut Nightcrawler.'],
+['im1','Iron Man',2008,'F',126,1,3,0,'Titik nol MCU. Seru, tapi nggak krusial buat Doomsday.'],
+['hulk','The Incredible Hulk',2008,'F',112,1,3,0,'Awal mula Thaddeus Ross, yang kelak jadi presiden.'],
+['im2','Iron Man 2',2010,'F',124,1,3,0,'Perkenalan Black Widow.'],
+['thor','Thor',2011,'F',115,1,3,0,'Kenalan sama Thor dan Loki.'],
+['cap1','Captain America: The First Avenger',2011,'F',124,1,2,1,'Steve Rogers dari awal, dan dia diumumkan kembali di Doomsday.'],
+['avg1','The Avengers',2012,'F',143,1,2,1,'Tim pertama kali kumpul, Loki jadi musuh utama.'],
+['im3','Iron Man 3',2013,'F',130,2,3,0,'Tony setelah pertempuran New York.'],
+['thor2','Thor: The Dark World',2013,'F',112,2,3,0,'Thor dan Loki di Asgard.'],
+['cap2','Captain America: The Winter Soldier',2014,'F',136,2,3,0,'Bucky dan Sam masuk cerita.'],
+['gotg','Guardians of the Galaxy',2014,'F',121,2,3,0,'Kru luar angkasa paling kacau.'],
+['aou','Avengers: Age of Ultron',2015,'F',141,2,3,0,'Tim mulai retak, Vision lahir.'],
+['ant','Ant-Man',2015,'F',117,2,3,0,'Scott Lang dan ukuran yang bisa berubah.'],
+['cw','Captain America: Civil War',2016,'F',147,3,3,0,'Avengers pecah dua kubu.'],
+['ds','Doctor Strange',2016,'F',115,3,3,0,'Sihir dan dimensi lain.'],
+['gotg2','Guardians of the Galaxy Vol. 2',2017,'F',136,3,3,0,'Keluarga Guardians makin solid.'],
+['sp1','Spider-Man: Homecoming',2017,'F',133,3,3,0,'Peter Parker versi MCU.'],
+['rag','Thor: Ragnarok',2017,'F',130,3,3,0,'Asgard hancur, Thor berubah total.'],
+['bp','Black Panther',2018,'F',134,3,3,0,'Wakanda, T\'Challa, dan Shuri.'],
+['iw','Avengers: Infinity War',2018,'F',149,3,1,1,'Thanos dan jentikan jari. Wajib banget.'],
+['aw','Ant-Man and the Wasp',2018,'F',118,3,3,0,'Dunia kuantum mulai penting.'],
+['cm','Captain Marvel',2019,'F',123,3,3,0,'Carol Danvers dan asal-usulnya.'],
+['eg','Avengers: Endgame',2019,'F',181,3,1,1,'Akhir era lama. Banyak cerita Doomsday berangkat dari sini.'],
+['ffh','Spider-Man: Far From Home',2019,'F',129,3,3,0,'Dunia setelah Endgame.'],
+['wv','WandaVision',2021,'S',350,4,3,0,'Lahirnya Vision putih, nyambung ke VisionQuest.'],
+['fws','The Falcon and the Winter Soldier',2021,'S',300,4,2,0,'Sam Wilson resmi jadi Captain America.'],
+['loki1','Loki (Season 1)',2021,'S',300,4,1,1,'Multiverse dibuka. Kunci seluruh Saga Multiverse.'],
+['bw','Black Widow',2021,'F',134,4,3,0,'Kenalan sama Yelena, bintang Thunderbolts*.'],
+['wi','What If...? (Season 1)',2021,'S',300,4,3,0,'Animasi semesta alternatif.'],
+['sc','Shang-Chi and the Legend of the Ten Rings',2021,'F',132,4,2,1,'Shang-Chi dan sepuluh cincin misterius.'],
+['eter','Eternals',2021,'F',156,4,3,0,'Makhluk abadi penjaga Bumi.'],
+['hawk','Hawkeye',2021,'S',330,4,3,0,'Clint dan Kate Bishop.'],
+['nwh','Spider-Man: No Way Home',2021,'F',148,4,2,1,'Multiverse bocor dan dunia lupa siapa Peter.'],
+['mk','Moon Knight',2022,'S',300,4,3,0,'Pahlawan dengan banyak identitas.'],
+['mom','Doctor Strange in the Multiverse of Madness',2022,'F',126,4,2,1,'Tabrakan antar-semesta dan Illuminati.'],
+['msm','Ms. Marvel',2022,'S',280,4,3,0,'Kamala Khan, ada isyarat soal mutan.'],
+['tlt','Thor: Love and Thunder',2022,'F',119,4,3,0,'Petualangan Thor berikutnya.'],
+['sh','She-Hulk: Attorney at Law',2022,'S',270,4,3,0,'Komedi pengacara superhero.'],
+['wbn','Werewolf by Night',2022,'S',53,4,3,0,'Spesial horor hitam-putih.'],
+['ghs','The Guardians of the Galaxy Holiday Special',2022,'S',44,4,3,0,'Spesial Natal pendek.'],
+['wf','Black Panther: Wakanda Forever',2022,'F',161,4,2,1,'Shuri jadi Black Panther, kenalan sama Namor dan Talokan.'],
+['quan','Ant-Man and the Wasp: Quantumania',2023,'F',125,5,3,0,'Petualangan di dunia kuantum.'],
+['gotg3','Guardians of the Galaxy Vol. 3',2023,'F',150,5,3,0,'Penutup kisah Guardians.'],
+['si','Secret Invasion',2023,'S',270,5,3,0,'Nick Fury dan Skrull.'],
+['loki2','Loki (Season 2)',2023,'S',320,5,1,1,'Loki jadi penjaga pohon waktu.'],
+['marv','The Marvels',2023,'F',105,5,2,0,'Adegan akhirnya nyambung langsung ke X-Men.'],
+['echo','Echo',2024,'S',170,5,3,0,'Kisah Maya Lopez.'],
+['dw','Deadpool & Wolverine',2024,'F',128,5,2,1,'Void, TVA, dan semesta X-Men versi Fox.'],
+['aga','Agatha All Along',2024,'S',330,5,3,0,'Agatha dan jalan para penyihir.'],
+['bnw','Captain America: Brave New World',2025,'F',118,5,2,1,'Sam mulai membentuk Avengers baru.'],
+['dd1','Daredevil: Born Again (Season 1)',2025,'S',400,5,3,0,'Matt Murdock vs Wali Kota Fisk.'],
+['tb','Thunderbolts*',2025,'F',127,5,1,1,'Tim baru Yelena, dan Bob alias Sentry.'],
+['ih','Ironheart',2025,'S',300,5,3,0,'Riri Williams dan baju zirahnya.'],
+['ff','The Fantastic Four: First Steps',2025,'F',114,6,1,1,'Keluarga Fantastic Four, dan pintu masuk ke musuh Doomsday.'],
+['wm','Wonder Man',2026,'S',240,6,3,0,'Simon Williams dan Hollywood.'],
+['dd2','Daredevil: Born Again (Season 2)',2026,'S',400,6,3,0,'Lanjutan perlawanan Daredevil.'],
+['pun','The Punisher: One Last Kill',2026,'S',60,6,3,0,'Spesial Frank Castle.'],
+['bnd','Spider-Man: Brand New Day',2026,'F',135,6,2,0,'Spider-Man paling baru sebelum Doomsday.'],
+['vq','VisionQuest',2026,'S',300,6,2,1,'Vision putih kembali.']
+].map(r=>({id:r[0],t:r[1],y:r[2],k:r[3],m:r[4],p:r[5],tr:r[6],off:!!r[7],n:r[8]}));
+const TN={1:'Wajib',2:'Disarankan',3:'Opsional'};
+const GR={0:'linear-gradient(160deg,#6a58a6,#221a40)',1:'linear-gradient(160deg,#c4443a,#4a120d)',2:'linear-gradient(160deg,#3c86ad,#10283a)',3:'linear-gradient(160deg,#2f6b51,#0c1f17)',4:'linear-gradient(160deg,#a46d26,#3a230a)',5:'linear-gradient(160deg,#4a62a8,#161e3d)',6:'linear-gradient(160deg,#9a3666,#2d0c1d)'};
+
+const KEY='doomlist-v1';
+let S={v:'intro',i:0,a:{},mode:2,hpd:3,hist:[]};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dur=m=>m>=60?Math.floor(m/60)+' j '+(m%60?m%60+' m':''):m+' m';
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(d){try{const x=d&&d.a?d:JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.a)S=Object.assign(S,x)}catch(e){}}
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1600)}
+
+function show(v){
+  S.v=v;
+  ['intro','swipe','list','result'].forEach(s=>$(s).classList.toggle('hidden',s!==v));
+  document.querySelectorAll('.nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));
+  if(v==='swipe')renderCard();
+  if(v==='list')renderList();
+  if(v==='result')renderResult();
+  save();window.scrollTo(0,0);
+}
+
+/* intro */
+{
+  const tot={};D.forEach(d=>tot[d.p]=(tot[d.p]||0)+1);
+  $('pbar').innerHTML=Object.keys(tot).map(p=>`<i style="flex:${tot[p]};background:${PH[p][1]}"></i>`).join('');
+  $('pleg').innerHTML=`<span>${D.length} judul</span>`+Object.keys(tot).map(p=>`<span>${PH[p][0]}: ${tot[p]}</span>`).join('');
+}
+
+/* swipe */
+function cardHTML(d,cls){
+  return `<div class="card ${cls}" style="background:${GR[d.p]}">
+   <div class="top"><span class="pill">${esc(PH[d.p][0])} · ${d.y}</span><span class="pill t${d.tr}">${TN[d.tr]}</span></div>
+   <div class="mid"><h2>${esc(d.t)}</h2>
+   <div class="meta">${d.k==='F'?'Film':'Series'} · ${d.k==='S'?'±':''}${dur(d.m)}</div>
+   <div class="note">${esc(d.n)}</div>
+   ${d.off?'<div class="off">★ Ada di daftar resmi Disney+ jelang Doomsday</div>':''}</div>
+   <div class="stamp sy">UDAH</div><div class="stamp sn">BELUM</div><div class="stamp sf">LUPA-LUPA</div></div>`;
+}
+function renderCard(){
+  const ar=$('arena');const i=S.i;
+  $('pc').textContent=Math.min(i,D.length)+' / '+D.length;
+  $('pfill').style.width=(Math.min(i,D.length)/D.length*100)+'%';
+  const done=i>=D.length;
+  $('acts').classList.toggle('hidden',done);$('subacts').classList.toggle('hidden',done);
+  if(done){
+    $('pph').textContent='';
+    ar.innerHTML=`<div class="done"><h2>Beres!</h2><p>Semua ${D.length} judul sudah kamu tandai.</p><button class="btn-red" id="toRes">Lihat hasilnya</button></div>`;
+    $('toRes').onclick=()=>show('result');return;
+  }
+  $('pph').textContent=PH[D[i].p][0];
+  ar.innerHTML=(D[i+1]?cardHTML(D[i+1],'back'):'')+cardHTML(D[i],'front');
+  bindDrag(ar.querySelector('.front'));
+}
+const MSG={y:['Mantap!','Aman.','Gas terus!','Penonton sejati.'],n:['Masuk daftar.','Dicatat!','Nanti nonton ya.'],f:['Perlu nonton ulang dikit.','Dicatat buat rewatch.']};
+function answer(a){
+  if(S.i>=D.length)return;
+  const d=D[S.i];const c=$('arena').querySelector('.front');
+  const dx=a==='y'?600:a==='n'?-600:0,dy=a==='f'?-700:0,rot=a==='y'?20:a==='n'?-20:0;
+  if(c){c.classList.remove('drag');c.style.transform=`translate(${dx}px,${dy}px) rotate(${rot}deg)`;c.style.opacity=0}
+  S.a[d.id]=a;S.hist.push(S.i);S.i++;
+  if(d.tr===1&&a!=='y')toast(d.t+' itu wajib, masuk daftar!');
+  else if(Math.random()<.35){const m=MSG[a];toast(m[Math.floor(Math.random()*m.length)])}
+  save();setTimeout(renderCard,c?220:0);
+}
+function undo(){if(!S.hist.length)return;const i=S.hist.pop();delete S.a[D[i].id];S.i=i;save();renderCard()}
+function skipPhase(a){
+  if(S.i>=D.length)return;const p=D[S.i].p;let n=0;
+  while(S.i<D.length&&D[S.i].p===p){S.a[D[S.i].id]=a;S.hist.push(S.i);S.i++;n++}
+  toast(n+' judul di '+PH[p][0]+' ditandai '+(a==='y'?'udah':'belum'));save();renderCard();
+}
+function bindDrag(c){
+  if(!c)return;let sx=0,sy=0,on=false;
+  const st=c.querySelectorAll('.stamp');
+  c.addEventListener('pointerdown',e=>{on=true;sx=e.clientX;sy=e.clientY;c.setPointerCapture(e.pointerId);c.classList.add('drag')});
+  c.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+    c.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/18}deg)`;
+    st[0].style.opacity=Math.max(0,dx/110);st[1].style.opacity=Math.max(0,-dx/110);st[2].style.opacity=Math.max(0,(-dy-Math.abs(dx))/110)});
+  const end=e=>{if(!on)return;on=false;const dx=e.clientX-sx,dy=e.clientY-sy;
+    if(dx>110)answer('y');else if(dx<-110)answer('n');else if(dy<-110)answer('f');
+    else{c.classList.remove('drag');c.style.transform='';st.forEach(s=>s.style.opacity=0)}};
+  c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+}
+$('by').onclick=()=>answer('y');$('bn').onclick=()=>answer('n');$('bf').onclick=()=>answer('f');
+$('undo').onclick=undo;$('skipph').onclick=()=>skipPhase('y');$('skipphn').onclick=()=>skipPhase('n');
+addEventListener('keydown',e=>{if(S.v!=='swipe')return;
+  if(e.key==='ArrowRight'){e.preventDefault();answer('y')}else if(e.key==='ArrowLeft'){e.preventDefault();answer('n')}
+  else if(e.key==='ArrowUp'){e.preventDefault();answer('f')}else if(e.key==='Backspace'){e.preventDefault();undo()}});
+
+/* list */
+function renderList(){
+  const ps=[...new Set(D.map(d=>d.p))];
+  $('rows').innerHTML=ps.map(p=>`<div class="ph"><h3><i style="background:${PH[p][1]}"></i>${PH[p][0]}</h3>`+
+    D.filter(d=>d.p===p).map(d=>`<div class="row"><div><div class="t">${esc(d.t)}${d.off?' ★':''}<span class="tag t${d.tr}">${TN[d.tr]}</span></div><div class="m">${d.y} · ${d.k==='F'?'Film':'Series'} · ${d.k==='S'?'±':''}${dur(d.m)}</div></div>
+    <div class="seg" role="group" aria-label="${esc(d.t)}">${[['y','Udah'],['f','Lupa'],['n','Belum']].map(([a,l])=>`<button id="s-${d.id}-${a}" data-id="${d.id}" data-a="${a}" class="${S.a[d.id]===a?'on':''}" aria-pressed="${S.a[d.id]===a}">${l}</button>`).join('')}</div></div>`).join('')+'</div>').join('');
+}
+$('rows').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;
+  S.a[b.dataset.id]=b.dataset.a;
+  b.parentNode.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+  const first=D.findIndex(d=>!S.a[d.id]);S.i=first<0?D.length:Math.max(S.i,0);save()});
+
+/* result */
+function badgeFor(p){
+  if(p>=100)return['Penonton Abadi','Semua judul sudah kamu lahap. Tinggal duduk manis di bioskop.'];
+  if(p>=75)return['Fans Garis Keras','Kamu siap tempur, tinggal tambal sedikit.'];
+  if(p>=50)return['Penjaga Timeline','Setengah jalan lebih. Fondasi kamu kuat.'];
+  if(p>=25)return['Penonton Musiman','Kenal tokoh-tokohnya, tapi banyak bolong di tengah.'];
+  if(p>0)return['Turis Multiverse','Baru mampir sebentar. Mode Kilat cocok buat kamu.'];
+  return['Penonton Nol Kilometer','Mulai dari yang wajib dulu, aman kok.'];
+}
+function calc(){
+  const c={y:0,f:0,n:0};D.forEach(d=>c[S.a[d.id]||'n']++);
+  const pct=Math.round((c.y+c.f)/D.length*100);
+  const need=D.filter(d=>d.tr<=S.mode&&S.a[d.id]!=='y');
+  const mins=need.reduce((s,d)=>s+d.m,0);
+  return{c,pct,need,mins,days:mins?Math.ceil(mins/(S.hpd*60)):0};
+}
+function renderResult(){
+  const r=calc();const[bn,bl]=badgeFor(r.pct);
+  $('badge').textContent=bn;$('bline').textContent=bl;
+  $('pct').innerHTML=r.pct+'<small>% MCU</small>';$('meter').style.width=r.pct+'%';
+  $('c-y').textContent=r.c.y;$('c-f').textContent=r.c.f;$('c-n').textContent=r.c.n;
+  const mn={1:'Kilat',2:'Aman',3:'Garis keras'}[S.mode];
+  $('todo').textContent=r.need.length?`Mode ${mn}: ${r.need.length} judul lagi, ±${Math.round(r.mins/60)} jam.`:`Mode ${mn}: udah siap nonton Doomsday!`;
+  const t=new Date();$('dt').textContent=t.getDate()+'/'+(t.getMonth()+1)+'/'+t.getFullYear();
+  document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===S.mode));
+  $('n-todo').textContent=r.need.length;$('h-todo').textContent=Math.round(r.mins/60);$('d-todo').textContent=r.days;
+  $('hpd').value=S.hpd;$('hpdv').textContent=S.hpd+' jam';
+  $('tiers').innerHTML=[1,2,3].filter(t=>t<=S.mode).map(t=>{
+    const L=r.need.filter(d=>d.tr===t);const m=L.reduce((s,d)=>s+d.m,0);
+    return `<div class="tier"><h4>${TN[t]} <span>${L.length} judul · ${dur(m)}</span></h4>`+
+      (L.length?`<ol>${L.map(d=>`<li>${esc(d.t)}${d.off?' ★':''}${S.a[d.id]==='f'?'<span class="fl">REWATCH</span>':''}<br><small>${d.y} · ${d.k==='F'?'Film':'Series'} · ${d.k==='S'?'±':''}${dur(d.m)} — ${esc(d.n)}</small></li>`).join('')}</ol>`:'<div class="empty">Kosong. Semua di level ini udah kamu tonton.</div>')+'</div>';
+  }).join('');
+  save();
+}
+$('modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.mode=+b.dataset.m;renderResult()});
+$('hpd').addEventListener('input',e=>{S.hpd=+e.target.value;renderResult()});
+$('copy').onclick=async()=>{
+  const r=calc();const[bn]=badgeFor(r.pct);
+  const lines=r.need.map((d,i)=>`${i+1}. ${d.t}${S.a[d.id]==='f'?' (rewatch)':''}`).join('\n');
+  const txt=`Aku "${bn}": udah nonton ${r.pct}% MCU sebelum Avengers: Doomsday.\nMasih ${r.need.length} judul lagi (±${Math.round(r.mins/60)} jam, ${r.days} hari kalau ${S.hpd} jam/hari):\n${lines}`;
+  try{await navigator.clipboard.writeText(txt);toast('Tersalin! Tinggal tempel.')}catch(e){toast('Gagal menyalin, coba screenshot aja.')}
+};
+$('redo').onclick=()=>{S.a={};S.i=0;S.hist=[];show('swipe')};
+
+/* nav */
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+$('go').onclick=()=>show('swipe');$('go-list').onclick=()=>show('list');
+addEventListener('claude:export',e=>e.detail.setRows('#rows',D.map(d=>({Judul:d.t,Tahun:d.y,Jenis:d.k==='F'?'Film':'Series',Fase:PH[d.p][0],Level:TN[d.tr],'Daftar resmi':d.off?'Ya':'',Status:{y:'Udah',f:'Lupa-lupa',n:'Belum'}[S.a[d.id]]||'Belum diisi'}))));
+
+const start=d=>{load(d);if(S.i>D.length)S.i=D.length;show(Object.keys(S.a).length?S.v||'intro':'intro')};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script>
+</body>
+</html>
