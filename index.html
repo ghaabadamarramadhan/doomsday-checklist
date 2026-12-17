@@ -136,6 +136,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .ph h3{font-size:24px;display:flex;align-items:center;gap:10px}
 .ph h3 i{width:14px;height:14px;border-radius:4px;display:inline-block}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rw{display:flex;gap:12px;align-items:center}
+.th{width:44px;height:66px;object-fit:cover;border-radius:6px;flex:none}
 .row .t{font-weight:600}
 .row .m{font-size:13px;color:var(--mute)}
 .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -340,7 +342,7 @@ function show(v){
 
 /* swipe */
 function cardHTML(d,cls){
-  return `<div class="card ${cls}" style="background:${GR[d.p]}">
+  return `<div class="card ${cls}" style="background:linear-gradient(180deg,#0003 0%,#000a 62%,#000e 100%),url(poster/${d.id}.jpg) center/cover,${GR[d.p]}">
    <div class="top"><span class="pill">${esc(PH[d.p][0])} · ${d.y}</span><span class="pill t${d.tr}">${TN[d.tr]}</span></div>
    <div class="mid"><h2>${esc(d.t)}</h2>
    <div class="meta">${d.k==='F'?'Film':'Series'} · ${d.k==='S'?'±':''}${dur(d.m)}</div>
@@ -402,7 +404,7 @@ addEventListener('keydown',e=>{if(S.v!=='swipe')return;
 function renderList(){
   const ps=[...new Set(D.map(d=>d.p))];
   $('rows').innerHTML=ps.map(p=>`<div class="ph"><h3><i style="background:${PH[p][1]}"></i>${PH[p][0]}</h3>`+
-    D.filter(d=>d.p===p).map(d=>`<div class="row"><div><div class="t">${esc(d.t)}${d.off?' ★':''}<span class="tag t${d.tr}">${TN[d.tr]}</span></div><div class="m">${d.y} · ${d.k==='F'?'Film':'Series'} · ${d.k==='S'?'±':''}${dur(d.m)}</div></div>
+    D.filter(d=>d.p===p).map(d=>`<div class="row"><div class="rw"><img class="th" src="poster/${d.id}.jpg" alt="" loading="lazy" onerror="this.remove()"><div><div class="t">${esc(d.t)}${d.off?' ★':''}<span class="tag t${d.tr}">${TN[d.tr]}</span></div><div class="m">${d.y} · ${d.k==='F'?'Film':'Series'} · ${d.k==='S'?'±':''}${dur(d.m)}</div></div></div>
     <div class="seg" role="group" aria-label="${esc(d.t)}">${[['y','Udah'],['f','Lupa'],['n','Belum']].map(([a,l])=>`<button id="s-${d.id}-${a}" data-id="${d.id}" data-a="${a}" class="${S.a[d.id]===a?'on':''}" aria-pressed="${S.a[d.id]===a}">${l}</button>`).join('')}</div></div>`).join('')+'</div>').join('');
 }
 $('rows').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;
