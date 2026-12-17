@@ -64,8 +64,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .pc{position:absolute;inset:0 6%;border-radius:22px;padding:18px;display:flex;flex-direction:column;color:#fff;box-shadow:0 20px 40px #0007;overflow:hidden;z-index:1;
   transform:translateX(calc(var(--x)*var(--k,1))) rotate(calc(var(--r)*var(--k,1)));transition:transform .5s cubic-bezier(.2,.9,.3,1.2);animation:rise .7s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i)*.14s)}
 .stack-demo:hover,.stack-demo:focus-within,.stack-demo:active{--k:1.9}
-.pc .mid{margin-top:auto;position:relative}
-.pc h3{font-size:30px;color:#fff;position:relative}
+.pc .mid{margin-top:auto;position:relative;background:#000a;border-radius:14px;padding:8px 12px;backdrop-filter:blur(6px)}
+.pc h3{font-size:24px;color:#fff;position:relative}
 .pc small{position:relative;font-weight:600;color:#ffffffd0}
 .tl{position:absolute;left:0;right:0;bottom:22px;height:0;border-top:2px dashed #e8c65a40;pointer-events:none}
 .tl i{position:absolute;top:-6px;width:10px;height:10px;border-radius:50%;background:#e8c65a66}
@@ -403,7 +403,7 @@ function show(v){
 /* intro */
 {
   const pick=[['eg',-8,-30],['loki2',4,22],['ff',-3,-6],['bnd',7,34]].map(([id,r,x],i)=>({d:D.find(d=>d.id===id),r,x,i}));
-  $('stackdemo').innerHTML=pick.map(({d,r,x,i})=>`<div class="pc" style="--r:${r}deg;--x:${x}px;--i:${i};background:${GR[d.p]};z-index:${i+1}">${artHTML(d)}<div class="mid"><small>${esc(PH[d.p][0])} · ${d.y}</small><h3>${esc(d.t)}</h3></div></div>`).join('');
+  $('stackdemo').innerHTML=pick.map(({d,r,x,i})=>`<div class="pc" style="--r:${r}deg;--x:${x}px;--i:${i};background:${GR[d.p]};z-index:${i+1}">${artHTML(d)}<img class="pimg" src="poster/${d.id}.jpg" alt="" draggable="false" onerror="this.remove()"><div class="mid"><small>${esc(PH[d.p][0])} · ${d.y}</small><h3>${esc(d.t)}</h3></div></div>`).join('');
 }
 
 /* swipe */
