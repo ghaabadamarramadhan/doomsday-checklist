@@ -518,7 +518,7 @@ const fmtTime=t=>t.replace(':','.');
 function ddLine(){const d=S.sched.dd;return d.d?fmtDate(d.d)+' · '+fmtTime(d.t||'19:30'):''}
 function tgText(r){
   const[bn]=badgeFor(r.pct);
-  return `Hasil checklist Rahma 💚\nBadge: ${bn} (${r.pct}% MCU)\nMasih ${r.need.length} judul yang perlu ditonton.\n\nNonton Doomsday bareng: ${ddLine()||'kita atur nanti ya'}`;
+  return `Hasil checklist Rahma 💚\nBadge: ${bn} (${r.pct}% MCU)\nMasih ${r.need.length} judul yang perlu ditonton:\n${r.need.map(d=>"- "+d.t+" ("+d.y+")"+(S.a[d.id]==='f'?" [nonton ulang]":"")).join("\n")}\n\nNonton Doomsday bareng: ${ddLine()||'kita atur nanti ya'}`;
 }
 function renderSched(r){
   const dd=S.sched.dd;$('dd-d').min=todayStr();$('dd-d').value=dd.d;$('dd-t').value=dd.t;
