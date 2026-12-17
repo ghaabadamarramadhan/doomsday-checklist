@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
@@ -403,12 +403,12 @@ function show(v){
 /* intro */
 {
   const pick=[['eg',-8,-30],['loki2',4,22],['ff',-3,-6],['bnd',7,34]].map(([id,r,x],i)=>({d:D.find(d=>d.id===id),r,x,i}));
-  $('stackdemo').innerHTML=pick.map(({d,r,x,i})=>`<div class="pc" style="--r:${r}deg;--x:${x}px;--i:${i};background:${GR[d.p]};z-index:${i+1}">${artHTML(d)}<img class="pimg" src="poster/${d.id}.jpg" alt="" draggable="false" onerror="this.remove()"><div class="mid"><small>${esc(PH[d.p][0])} · ${d.y}</small><h3>${esc(d.t)}</h3></div></div>`).join('');
+  $('stackdemo').innerHTML=pick.map(({d,r,x,i})=>`<div class="pc" style="--r:${r}deg;--x:${x}px;--i:${i};background:${GR[d.p]};z-index:${i+1}"><img class="pimg" src="poster/${d.id}.jpg" alt="" draggable="false" onerror="this.remove()"><div class="mid"><small>${esc(PH[d.p][0])} · ${d.y}</small><h3>${esc(d.t)}</h3></div></div>`).join('');
 }
 
 /* swipe */
 function cardHTML(d,cls){
-  return `<div class="card ${cls}" style="background:${GR[d.p]}">${artHTML(d)}<img class="pimg" src="poster/${d.id}.jpg" alt="" draggable="false" onerror="this.remove()">
+  return `<div class="card ${cls}" style="background:${GR[d.p]}"><img class="pimg" src="poster/${d.id}.jpg" alt="" draggable="false" onerror="this.remove()">
    <div class="top"><span class="pill">${esc(PH[d.p][0])} · ${d.y}</span><span class="pill t${d.tr}">${TN[d.tr]}</span></div>
    <div class="mid"><h2>${esc(d.t)}</h2>
    <div class="meta">${d.k==='F'?'Film':'Series'} · ${d.k==='S'?'±':''}${dur(d.m)}</div>
