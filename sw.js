@@ -1,4 +1,4 @@
-const C = 'doomsday-v14';
+const C = 'doomsday-v15';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(FILES)));
