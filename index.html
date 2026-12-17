@@ -100,10 +100,12 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .card .top{position:relative;display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600}
 .pill{background:#000a;border-radius:99px;padding:4px 10px;white-space:nowrap}
 .pill.t1{background:var(--red)}.pill.t2{background:#e8c65a;color:#2a2205}.pill.t3{background:#000a}
-.card .mid{margin-top:auto;position:relative}
-.card h2{font-size:clamp(34px,8vw,46px);color:#fff;text-shadow:0 2px 14px #0006}
+.card .mid{margin-top:auto;position:relative;background:#000a;border-radius:16px;padding:12px 14px;backdrop-filter:blur(6px)}
+.card h2{font-size:clamp(26px,6vw,34px);color:#fff}
+.pimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;pointer-events:none;-webkit-user-drag:none}
+.pill{background:#000a}
 .card .meta{margin-top:8px;color:#ffffffd0;font-size:14px}
-.card .note{margin-top:12px;font-size:15px;line-height:1.45;color:#fff;background:#0004;border-radius:12px;padding:10px 12px}
+.card .note{margin-top:10px;font-size:14px;line-height:1.4;color:#fff}
 .card .off{margin-top:8px;font-size:12px;color:#ffffffb0}
 .stamp{position:absolute;top:26px;padding:6px 14px;border:4px solid;border-radius:10px;font-family:Anton,Impact,sans-serif;font-size:30px;opacity:0;transform:rotate(-12deg)}
 .stamp.sy{left:22px;color:#6ff0a6;border-color:#6ff0a6}
@@ -148,6 +150,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .ph h3{font-size:24px;display:flex;align-items:center;gap:10px}
 .ph h3 i{width:14px;height:14px;border-radius:4px;display:inline-block}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rw{display:flex;gap:12px;align-items:center}
+.th{width:44px;height:66px;object-fit:cover;border-radius:6px;flex:none}
 .rw{display:flex;gap:12px;align-items:center}
 .th{width:44px;height:66px;object-fit:cover;border-radius:6px;flex:none}
 .row .t{font-weight:600}
@@ -404,7 +408,7 @@ function show(v){
 
 /* swipe */
 function cardHTML(d,cls){
-  return `<div class="card ${cls}" style="background:${GR[d.p]}">${artHTML(d)}
+  return `<div class="card ${cls}" style="background:${GR[d.p]}">${artHTML(d)}<img class="pimg" src="poster/${d.id}.jpg" alt="" draggable="false" onerror="this.remove()">
    <div class="top"><span class="pill">${esc(PH[d.p][0])} · ${d.y}</span><span class="pill t${d.tr}">${TN[d.tr]}</span></div>
    <div class="mid"><h2>${esc(d.t)}</h2>
    <div class="meta">${d.k==='F'?'Film':'Series'} · ${d.k==='S'?'±':''}${dur(d.m)}</div>
@@ -466,7 +470,7 @@ addEventListener('keydown',e=>{if(S.v!=='swipe')return;
 function renderList(){
   const ps=[...new Set(D.map(d=>d.p))];
   $('rows').innerHTML=ps.map(p=>`<div class="ph"><h3><i style="background:${PH[p][1]}"></i>${PH[p][0]}</h3>`+
-    D.filter(d=>d.p===p).map(d=>`<div class="row"><div class="rw"><div><div class="t">${esc(d.t)}${d.off?' ★':''}<span class="tag t${d.tr}">${TN[d.tr]}</span></div><div class="m">${d.y} · ${d.k==='F'?'Film':'Series'} · ${d.k==='S'?'±':''}${dur(d.m)}</div></div></div>
+    D.filter(d=>d.p===p).map(d=>`<div class="row"><div class="rw"><img class="th" src="poster/${d.id}.jpg" alt="" loading="lazy" onerror="this.remove()"><div><div class="t">${esc(d.t)}${d.off?' ★':''}<span class="tag t${d.tr}">${TN[d.tr]}</span></div><div class="m">${d.y} · ${d.k==='F'?'Film':'Series'} · ${d.k==='S'?'±':''}${dur(d.m)}</div></div></div>
     <div class="seg" role="group" aria-label="${esc(d.t)}">${[['y','Udah'],['f','Lupa'],['n','Belum']].map(([a,l])=>`<button id="s-${d.id}-${a}" data-id="${d.id}" data-a="${a}" class="${S.a[d.id]===a?'on':''}" aria-pressed="${S.a[d.id]===a}">${l}</button>`).join('')}</div></div>`).join('')+'</div>').join('');
 }
 $('rows').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;
